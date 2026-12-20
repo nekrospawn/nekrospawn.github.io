@@ -1,0 +1,67 @@
+@font-face{font-family:Metal;src:url(metal.ttf)}
+*{box-sizing:border-box}
+:root{--acid:#b3ff35;--line:#452458;color:#faf5ff;background:#09050f;scroll-behavior:smooth}
+body,h1,h2{margin:0}
+body{font:17px/1.6 Arial,sans-serif}
+header,nav,.brand,footer,.bar,.strip,.by,small,#play{display:flex;align-items:center}
+header,footer,.bar{justify-content:space-between}
+header,footer{padding:0 6%;height:76px;border-bottom:1px solid var(--line)}
+header,footer,.version,.strip,button,#credits a{font:bold 14px monospace;letter-spacing:1.5px;text-transform:uppercase}
+.brand{font:29px Metal;letter-spacing:.5px;gap:10px}
+.brand img{width:38px}
+a{color:inherit;text-decoration:none}
+nav{gap:clamp(20px,4vw,80px)}
+nav a:hover,.brand:hover,.github,#credits a,footer a{color:var(--acid)}
+.hero{position:relative;isolation:isolate;background:url(nekrospawn.png) center/100% 100% no-repeat;overflow:hidden;height:49vw}
+.poster{width:44%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;left:2%;padding-bottom:1vw;text-align:center}
+.by,small{justify-content:center;gap:1vw}
+.by{color:var(--acid);font:bold 1.25vw monospace;letter-spacing:.35vw;text-shadow:0 0 16px #90ff3266}
+.by:before,.by:after{content:"";width:4vw;height:2px;background:var(--acid);box-shadow:0 4px #75aa3540}
+h1,small,h2,.by{text-transform:uppercase}
+h1{font:12vw/.95 Metal;transform:rotate(-4deg);margin:1vw 0 3.4vw;filter:drop-shadow(0 .38vw #572078) drop-shadow(0 .4vw #0c0116);letter-spacing:-.35vw}
+small{font:2.7vw/.78 Metal;letter-spacing:.15vw;color:#efd9ff}
+small:before,small:after{content:"";width:7vw;height:.26vw;background:#be68ff;transform:skew(-45deg)}
+h1 span{display:block;font-size:9.65vw;background:linear-gradient(#fff 23%,#ebcaff 48%,#c17dff 51%,#f2ccff 92%);color:transparent;background-clip:text}
+button{cursor:pointer;color:inherit;background:none;border:0}
+#play{justify-content:center;gap:1.15vw;background:var(--acid);color:#10091a;font:1000 1.75vw monospace;letter-spacing:.12em;width:19vw;height:4.6vw;box-shadow:0 .44vw #5c9213,0 .7vw #10091a,0 0 38px #93ff3844;outline:.24vw solid #10091a;transform:skew(-6deg)}
+#play i{border:.58em solid transparent;border-left:.88em solid;border-right:0}
+#play:hover,#play:focus-visible{background:white;translate:0 -3px}
+.version{font-size:.88vw;text-shadow:1px 1px 4px black;margin-top:1.8vw}
+.strip{padding:26px 0;justify-content:center;gap:5vw;border-block:1px solid #683393;background:#180a25;font-size:clamp(12px,1.35vw,25px)}
+em{color:#c26bff;font-style:normal}
+.content{max-width:1100px;margin:auto;padding:5vw 5%;color:#cec5db;display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+h2{font:44px Metal;color:white}
+strong,dd{color:var(--acid)}
+dl{display:grid;grid-template-columns:1fr auto}
+dd,dt{margin:0;border-bottom:1px solid var(--line);padding:6px 0}
+dd{text-align:right;font-family:monospace}
+li{margin-bottom:14px}
+#credits{grid-column:1/-1;border-top:1px solid var(--line);padding-top:40px;text-align:center}
+footer{border-top:1px solid var(--line);color:#b29ac8;font-size:12px}
+dialog{padding:0;width:min(960px,96vw);background:#0e0817;color:white;border:1px solid #894cb1;overflow:hidden}
+dialog::backdrop{background:#030006ee}
+.bar{height:46px;padding:0 12px;background:#21102d}
+.bar button:hover{color:var(--acid)}
+.stage{height:min(72dvh,720px);display:grid;place-items:center}
+iframe,#status{grid-area:1/1}
+iframe{border:0;width:100%;height:100%;visibility:hidden}
+#status{text-align:center}
+.embers i{position:absolute;bottom:-4px;width:3px;height:5px;background:#fba5ff;box-shadow:0 0 7px #fe0bff;animation:rise 6s linear infinite}
+@keyframes rise{to{translate:35px -28vw;opacity:0}}
+@media(max-width:760px){
+header{height:86px;flex-wrap:wrap;padding:8px 5%}
+.brand{font-size:22px}.brand img{width:29px}
+nav{order:3;width:100%;justify-content:space-between}
+nav,.github,footer{font-size:11px}
+.hero{height:160vw;background:linear-gradient(transparent 31%,#09050f 44%),url(nekrospawn.png) right top/168% auto no-repeat}
+.poster{width:100%;left:0;justify-content:start;padding-top:72vw}
+.by{font-size:3vw;letter-spacing:1vw}
+h1{font-size:24vw;letter-spacing:-1vw;margin:2vw 0 6vw}
+small{font-size:6vw}h1 span{font-size:20vw}
+#play{width:54vw;height:12vw;font-size:5vw;gap:3vw;box-shadow:0 5px #649521}
+.version{font-size:2.5vw;margin-top:5vw}
+.strip{gap:3vw;font-size:2.9vw;padding:20px 0}
+.content{display:block;padding:0 7% 40px}.content section{padding-top:35px}
+.stage{height:76dvh}
+}
+@media(prefers-reduced-motion:reduce){.embers{display:none}:root{scroll-behavior:auto}}
