@@ -1,6 +1,6 @@
 @font-face{font-family:Metal;src:url(fonts/metal.ttf)}
 *{box-sizing:border-box}
-:root{--acid:#b3ff35;--line:#452458;color:#faf5ff;background:#09050f;scroll-behavior:smooth}
+:root{--acid:#b3ff35;--line:#452458;color:#faf5ff;background:#09050f;scroll-behavior:auto}
 body,h1,h2{margin:0}
 body{font:17px/1.6 Arial,sans-serif}
 header,nav,.brand,footer,.bar,.strip,.by,small,#play{display:flex;align-items:center}
@@ -65,3 +65,20 @@ small{font-size:6vw}h1 span{font-size:20vw}
 .stage{height:76dvh}
 }
 @media(prefers-reduced-motion:reduce){.embers{display:none}:root{scroll-behavior:auto}}
+.brand img{border-radius:50%;width:46px}
+#trailer{display:grid;grid-template-columns:1.5fr 1fr;gap:4%;max-width:1320px;margin:auto;padding:5% 5% 4%;align-items:center;border-bottom:1px solid var(--line)}
+.screen{aspect-ratio:16/9;position:relative;box-shadow:0 0 35px #a30fff26;outline:1px solid #843ea3}
+#watch,.screen iframe{position:absolute;inset:0;width:100%;height:100%;padding:0;visibility:visible}
+#watch img{width:100%;height:auto;display:block}
+#watch span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:28px/60px sans-serif;width:66px;background:#10091aee;border:2px solid var(--acid);color:var(--acid);border-radius:50%}
+#watch:hover span,.social a:hover,.support:hover{background:white;color:black}
+.direct,.social,.support{font:bold 14px monospace}
+.direct{display:inline-block;padding:14px 0;color:var(--acid)}
+.studio{text-align:center;font:14px/1.5 sans-serif;color:#cdc0dd}
+.studio img{width:min(95%,330px);height:auto}
+.studio p{font-size:17px;color:white;margin:5px auto 16px}
+.social{display:flex;justify-content:center;gap:8px}
+.social a,.support{padding:14px 12px;border:1px solid #8046aa;color:white}
+.support{display:inline-block;background:var(--acid);color:#10091a;border:0;margin:16px auto 10px;text-transform:uppercase;letter-spacing:1px;transform:skew(-5deg)}
+@media(max-width:970px){nav{gap:12px}header{padding-inline:4%;font-size:12px}.brand{font-size:22px}.brand img{width:34px}.social a{padding:14px 8px}}
+@media(max-width:760px){#trailer{display:block;padding:36px 6%}.studio{margin-top:12px}.studio img{max-width:270px}nav{letter-spacing:0;gap:4px}nav a{padding:10px 0}footer{letter-spacing:0}.strip{gap:3vw}.stage{height:min(76dvh,calc(90dvh - 54px))}#watch span{font:20px/42px sans-serif;width:46px}}

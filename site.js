@@ -1,5 +1,5 @@
 const dialog = document.querySelector('dialog')
-const frame = document.querySelector('iframe')
+const frame = document.querySelector('dialog iframe')
 const statusText = document.querySelector('#status')
 const originURL = 'https://trg-arcade.userpxt.io'
 const key = 'nekrospawn.arcade'
@@ -32,6 +32,8 @@ window.addEventListener('message', event => {
 })
 function failed() { statusText.textContent = 'Could not load MakeCode. Check your connection, close and retry.' }
 document.querySelector('#play').onclick = async () => {
+  // Stop the trailer before starting game audio.
+  document.querySelector('.screen iframe')?.replaceWith(watch)
   dialog.showModal()
   statusText.hidden = false
   statusText.textContent = 'Loading the underworld…'
@@ -58,4 +60,14 @@ for (let i=0; i<36; i++) {
   const spark = document.createElement('i')
   spark.style.cssText = 'left:'+ Math.random()*100 +'%;animation-delay:-'+ Math.random()*6 +'s'
   document.querySelector('.embers').append(spark)
+}
+
+const watch = document.querySelector('#watch')
+watch.onclick = () => {
+  const video = document.createElement('iframe')
+  video.title = 'Skate of the Damned official trailer'
+  video.allow = 'autoplay; fullscreen; picture-in-picture'
+  video.src = 'https://www.youtube.com/embed/1T-Sp8V84fc?autoplay=1&playsinline=1'
+  watch.replaceWith(video)
+  video.focus({preventScroll:true})
 }
