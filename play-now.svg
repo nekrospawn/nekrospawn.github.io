@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="104" viewBox="0 0 960 104" role="img" aria-labelledby="title">
+  <title id="title">Play now</title>
+  <rect width="960" height="104" fill="#10071c"/>
+  <g fill="#aa54ff" transform="skewX(-12)">
+    <path id="speed" d="M43 49h211v6H43zM115 34h139v5H115zM115 65h139v5H115zM266 24h12v56h-12zM289 24h12v56h-12z"/>
+    <use href="#speed" transform="translate(982) scale(-1 1)"/>
+    <path fill="#619526" d="M315 21h352v69H315z"/>
+    <path fill="#b3ff35" d="M315 14h352v69H315z"/>
+  </g>
+  <path fill="#10071c" d="M352 31v36l30-18z"/>
+  <text x="400" y="63" fill="#10071c" font-family="monospace" font-weight="bold" font-size="42" letter-spacing="4">PLAY NOW</text>
+</svg>

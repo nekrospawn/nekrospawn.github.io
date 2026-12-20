@@ -1,0 +1,15 @@
+© 2026 NekroSpawn. All rights reserved.
+
+This notice covers NekroSpawn’s original contributions to Skate of the Damned
+and this website, including the game code, artwork, music and writing, to the
+extent protected by copyright.
+
+You are welcome to play for free, share the website link and download the
+poster for personal use. Publishing the playable build here does not grant
+a general license to copy, modify, redistribute or sell the game or its assets.
+This notice does not limit rights granted by law or by third-party licenses.
+
+The Metal Mania font by Open Window is distributed under the SIL Open Font
+License 1.1. See fonts/OFL.txt for its copyright notice and full terms.
+That license applies to the font only. Microsoft MakeCode Arcade and other
+third-party materials remain subject to their respective licenses.

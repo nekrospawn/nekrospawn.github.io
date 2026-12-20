@@ -1,4 +1,4 @@
-@font-face{font-family:Metal;src:url(metal.ttf)}
+@font-face{font-family:Metal;src:url(fonts/metal.ttf)}
 *{box-sizing:border-box}
 :root{--acid:#b3ff35;--line:#452458;color:#faf5ff;background:#09050f;scroll-behavior:smooth}
 body,h1,h2{margin:0}
