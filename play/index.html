@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Skate of the Damned | Stream</title>
+<link rel="icon" href="../skull.svg">
+<style>
+  body { margin:0; height:100vh; height:100dvh; background:black; color:white;
+         display:grid; place-items:center; overflow:hidden; font:16px monospace }
+  iframe { width:min(100vw,133.333333vh); width:min(100vw,133.333333dvh);
+           aspect-ratio:4/3; height:auto; border:0; visibility:hidden }
+  #status { position:absolute; text-align:center }
+</style>
+<body>
+<div id="status" role="status">Loading Skate of the Damned…</div>
+<iframe title="Skate of the Damned" allow="autoplay; gamepad; fullscreen"></iframe>
+<script>
+const frame = document.querySelector('iframe')
+const statusText = document.querySelector('#status')
+const originURL = 'https://trg-arcade.userpxt.io'
+const key = 'nekrospawn.arcade'
+let state = {}, code, timeout
+try { state = JSON.parse(localStorage.getItem(key)) || {} } catch {}
+function send(data) { frame.contentWindow.postMessage(data, originURL) }
+function run() {
+  send({type:'run', code, parts:[], partDefinitions:{}, cdnUrl:'https://cdn.makecode.com',
+    version:'4.1.34', storedState:state, frameCounter:1, options:{theme:'green',player:''}, id:'green-'+Math.random()})
+  frame.focus()
+}
+window.addEventListener('message', event => {
+  if (event.origin !== originURL || event.source !== frame.contentWindow) return
+  const d = event.data
+  if (d?.type === 'ready') {
+    clearTimeout(timeout)
+    statusText.hidden = true
+    frame.style.visibility = 'visible'
+    run()
+  }
+  if (d?.type !== 'simulator') return
+  if (d.command === 'restart') { send({type:'stop'}); run() }
+  if (d.command === 'setstate') {
+    if (d.stateValue === null) delete state[d.stateKey]
+    else state[d.stateKey] = d.stateValue
+    try { localStorage.setItem(key, JSON.stringify(state)) } catch {
+      document.title = 'Skate of the Damned | Saves temporary'
+    }
+  }
+})
+function failed() {
+  statusText.textContent = 'Could not load the game. Check your connection and reload.'
+}
+timeout = setTimeout(failed, 30000)
+fetch('../game.js').then(res => {
+  if (!res.ok) throw Error()
+  return res.text()
+}).then(build => {
+  code = build
+  frame.src = originURL + '/---simulator?hideSimButtons=1&noExtraPadding=1'
+}).catch(failed)
+</script>
+</body>
+</html>
