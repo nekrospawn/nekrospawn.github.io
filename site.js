@@ -40,7 +40,7 @@ document.querySelector('#play').onclick = async () => {
   timeout = setTimeout(failed, 18000)
   try {
     if (!code) {
-      const res = await fetch('game.js')
+      const res = await fetch('game.js?v=fa9fe6d')
       if (!res.ok) throw Error()
       code = await res.text()
     }
