@@ -115466,7 +115466,7 @@ switch (step) {
     }
     s.tmp_0 = helpers_imagePrint__P781_mk(s);
     s.tmp_0.arg0 = s.arg0;
-    s.tmp_0.arg1 = "V1.1";
+    s.tmp_0.arg1 = "V1.0";
     s.tmp_0.arg2 = 133;
     s.tmp_0.arg3 = 112;
     s.tmp_0.arg4 = 11;
